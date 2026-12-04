@@ -82,6 +82,11 @@ details.adv:not([open]) summary .chg::after{content:" ▾"}
 details.adv .grid{margin-top:10px}
 footer{font-size:12px;color:var(--muted);text-align:center}
 footer b{color:var(--cis)}
+footer .cr{display:inline-block;margin-top:4px;font-size:13.5px;font-weight:700;color:var(--fg)}
+.pre{background:var(--soft);border:2px dashed var(--yellow);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.pre p{margin:0;font-size:14.5px}
+.pre .ttl{font-weight:900;font-size:16px}
+.btn.lineo{background:#fff;color:#05A548;border:2px solid var(--green)}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -166,9 +171,14 @@ footer b{color:var(--cis)}
       <a class="btn line" id="lineBtn" href="https://line.me/R/oaMessage/@brq4747z/?%E6%9F%A5%E8%A1%8C%E6%83%85%EF%BC%88%E8%B3%A3%E5%B1%8B%E8%A9%A6%E7%AE%97%EF%BC%89" target="_blank" rel="noopener">傳 LINE 給我們「查行情」</a>
       <div class="nav">
         <button type="button" class="btn ghost" id="copyTel">☎️ 複製電話</button>
-        <a class="btn ghost" id="loanLink" href="https://sites.google.com/view/hongfu-yunlin-huwei-056329009" target="_blank" rel="noopener" hidden>📊 算月付</a>
+        <a class="btn ghost" id="loanLink" href="https://hongfu-yunlin-huwei.github.io/?utm_source=taxcalc&utm_medium=referral&utm_campaign=loancalc" target="_blank" rel="noopener" hidden>📊 算月付</a>
       </div>
       <p class="tiny" style="text-align:center;color:var(--on-yellow)">服務專線 05-632-9009</p>
+    </div>
+    <div class="pre">
+      <p class="ttl">📋 想要一份完整的「精算報告」嗎？</p>
+      <p id="preP">各項稅費明細、扣完實拿多少，<br>專人幫您整理成一份～不用有壓力哦😊</p>
+      <a class="btn lineo" id="preBtn" href="https://line.me/R/oaMessage/@brq4747z/?%E7%B2%BE%E7%AE%97%E5%A0%B1%E5%91%8A%EF%BC%88%E8%B3%A3%E5%B1%8B%EF%BC%89" target="_blank" rel="noopener">用 LINE 索取精算報告</a>
     </div>
     <div class="nav"><button type="button" class="btn back" data-go="2">← 改數字</button><button type="button" class="btn go" data-go="1">重新試算</button></div>
     <details>
@@ -184,7 +194,7 @@ footer b{color:var(--cis)}
     </details>
   </section>
 
-  <footer><b>永慶不動產雲林虎尾加盟店</b>｜經紀業：鴻福不動產開發有限公司<br>雲林縣虎尾鎮林森路二段 53 號（台中銀行、小北百貨旁）｜05-632-9009<br>© 2026 鴻福不動產開發有限公司 製作・未經同意請勿轉載或複製</footer>
+  <footer><b>永慶不動產雲林虎尾加盟店</b>｜經紀業：鴻福不動產開發有限公司<br>雲林縣虎尾鎮林森路二段 53 號（台中銀行、小北百貨旁）｜05-632-9009<br><span class="cr">© 2026 鴻福不動產開發有限公司 製作・未經同意請勿轉載或複製</span></footer>
 </div>
 
 <script>
@@ -350,9 +360,11 @@ footer b{color:var(--cis)}
     if(resetFees)$('fee').value=DEF[st.s].fee;
     $('typeNote').innerHTML=NOTE[st.t];
     $('ctaQ').textContent=goalMode?'這個價格，市場願意出嗎？':sell?'稅怎麼算，最關鍵的是「能賣多少」。':'看中的房子，價格合不合理？';
-    $('ctaP').textContent=goalMode?'上面是您心裡的目標價，實際能不能賣到，要看附近最近的成交行情。點下面綠色按鈕傳「查行情」給我們，我們用實價登錄幫您整理免費市價參考，不用有壓力哦～😊💖':sell?'賣價差 50 萬，房地合一稅就可能差好幾萬。點下面綠色按鈕傳「查行情」給我們，我們用附近實價登錄幫您整理免費市價參考，不用有壓力哦～😊💖':'出價前先看附近實價登錄最準。點下面綠色按鈕傳「查行情」給我們，告訴我們地址或社區，幫您整理附近成交行情，不用有壓力哦～😊💖';
+    $('ctaP').textContent=goalMode?'上面是您心裡的目標價，實際能不能賣到，要看附近最近的成交行情。點下面綠色按鈕傳「查行情」給我們，我們用實價登錄幫您整理免費市價參考，不用有壓力哦～😊':sell?'賣價差 50 萬，房地合一稅就可能差好幾萬。點下面綠色按鈕傳「查行情」給我們，我們用附近實價登錄幫您整理免費市價參考，不用有壓力哦～😊':'出價前先看附近實價登錄最準。點下面綠色按鈕傳「查行情」給我們，告訴我們地址或社區，幫您整理附近成交行情，不用有壓力哦～😊';
   $('lineBtn').href=sell?'https://line.me/R/oaMessage/@brq4747z/?%E6%9F%A5%E8%A1%8C%E6%83%85%EF%BC%88%E8%B3%A3%E5%B1%8B%E8%A9%A6%E7%AE%97%EF%BC%89':'https://line.me/R/oaMessage/@brq4747z/?%E6%9F%A5%E8%A1%8C%E6%83%85%EF%BC%88%E8%B2%B7%E5%B1%8B%E8%A9%A6%E7%AE%97%EF%BC%89';
     $('loanLink').hidden=sell;
+    $('preP').innerHTML=sell?'各項稅費明細、扣完實拿多少，<br>專人幫您整理成一份～不用有壓力哦😊':'買房要準備的稅費、代書費明細，<br>專人幫您整理成一份～不用有壓力哦😊';
+    $('preBtn').href='https://line.me/R/oaMessage/@brq4747z/?'+encodeURIComponent(sell?'精算報告（賣屋）':'精算報告（買屋）');
     calc();
   }
   function go(k){
