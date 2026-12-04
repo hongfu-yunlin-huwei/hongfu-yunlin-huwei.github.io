@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>虎尾店買賣稅費試算</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap">
+<style>
+/* 三步驟：選買賣與類型 → 填數字 → 看結果；每步一個手機畫面（跟月付試算同一套） */
+:root{--bg:#FFF8E6;--card:#FFFFFF;--fg:#3B2A14;--muted:#7A6447;--line:#EEDDB3;--yellow:#FFC20E;--soft:#FFF0BF;--red:#C8203A;--cis:#CA2D40;--ok:#2E7D32;--green:#06C755;--on-yellow:#3B2A14;
+  --font:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#1C1610;--card:#2A2118;--fg:#F6EBD6;--muted:#C9B48F;--line:#4A3B28;--soft:#3D3118;--red:#FF7A88;--cis:#FF7A88;--ok:#5FB86C;--green:#20B860;--on-yellow:#2A1E0E;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1C1610;--card:#2A2118;--fg:#F6EBD6;--muted:#C9B48F;--line:#4A3B28;--soft:#3D3118;--red:#FF7A88;--cis:#FF7A88;--ok:#5FB86C;--green:#20B860;--on-yellow:#2A1E0E;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font);font-size:16px;line-height:1.5}
+.wrap{max-width:560px;margin:0 auto;padding-block:12px 16px;padding-left:max(14px,env(safe-area-inset-left,0px));padding-right:max(14px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:12px}
+.wrap>*{min-width:0}
+header{display:flex;align-items:center;gap:10px}
+header img{width:42px;height:42px;flex:none}
+.store{color:var(--cis);font-weight:700;font-size:13px}
+h1{margin:0;font-size:22px;font-weight:900;line-height:1.2}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.steps div{text-align:center;font-size:13px;font-weight:700;color:var(--muted);padding:6px 2px;border-radius:999px;background:var(--card);border:2px solid var(--line)}
+.steps div.on{background:var(--yellow);border-color:var(--yellow);color:var(--on-yellow)}
+.steps div.done{background:var(--soft);border-color:var(--soft);color:var(--fg)}
+.card{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.q{font-weight:900;font-size:17px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg.one{grid-template-columns:1fr}
+.seg button{font:inherit;font-size:17px;font-weight:700;padding:12px 4px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer;min-width:0}
+.seg button[aria-pressed="true"]{background:var(--yellow);border-color:var(--yellow);color:var(--on-yellow)}
+.seg button:focus-visible,input:focus-visible,select:focus-visible,.btn:focus-visible,summary:focus-visible{outline:3px solid var(--cis);outline-offset:2px}
+.note{background:var(--soft);border-radius:12px;padding:10px 12px;font-size:14px}
+.badge{display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border-radius:999px;margin-right:4px;color:var(--card)}
+.b-off{background:var(--ok)}.b-ind{background:var(--muted)}
+.f{display:flex;flex-direction:column;gap:4px;min-width:0}
+.f label,.f .lb{font-weight:700;font-size:15px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.full{grid-column:1/-1}
+.unit{display:flex;align-items:center;gap:6px}
+.unit span{color:var(--muted);white-space:nowrap}
+.ym{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto;gap:6px;align-items:center}
+.ym span{color:var(--muted)}
+input,select{font:inherit;font-size:18px;width:100%;min-width:0;padding:9px 10px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--fg)}
+.chk{display:flex;gap:8px;align-items:flex-start;font-size:14px}
+.chk input{width:22px;height:22px;flex:none;margin-top:1px}
+.tiny{font-size:12.5px;color:var(--muted)}
+.nav{display:flex;gap:10px}
+.btn{flex:1;display:block;text-align:center;font:inherit;font-weight:900;font-size:18px;padding:13px;border-radius:14px;border:0;cursor:pointer;text-decoration:none}
+.btn.go{background:var(--yellow);color:var(--on-yellow)}
+.btn.back{flex:0 0 36%;white-space:nowrap;font-size:16px;padding-inline:6px;background:var(--card);color:var(--fg);border:2px solid var(--line)}
+.btn.line{background:var(--green);color:#fff}
+.btn.ghost{background:transparent;color:var(--on-yellow);border:2px solid var(--on-yellow);font-size:15px;padding:9px}
+.res-head{color:var(--muted);font-weight:700;font-size:15px}
+.big{font-size:44px;font-weight:900;line-height:1.05;font-variant-numeric:tabular-nums}
+.big small{font-size:18px;margin-left:4px}
+.sub{font-weight:700;font-size:15px;font-variant-numeric:tabular-nums}
+.warn{border:2px solid var(--red);border-radius:12px;padding:8px 10px;font-size:14px;display:flex;flex-direction:column;gap:4px}
+.warn strong{color:var(--red)}
+.rows{display:flex;flex-direction:column}
+.row{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dashed var(--line);font-size:15px;font-variant-numeric:tabular-nums}
+.row span{min-width:0}
+.row em{display:block;font-style:normal;font-size:12.5px;color:var(--muted);line-height:1.4}
+.row b{white-space:nowrap}
+.row.total{font-size:17px;border-bottom:0}
+.cta{background:var(--yellow);color:var(--on-yellow);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.cta p{margin:0;font-size:14.5px}
+.cta .cq{font-weight:900;font-size:17px}
+details{font-size:12.5px;color:var(--muted)}
+details summary{cursor:pointer;font-weight:700}
+details ul{margin:6px 0 0;padding-left:18px}
+details a{color:var(--muted)}
+details.adv{font-size:15px;color:var(--fg);border-top:1px dashed var(--line);padding-top:8px}
+details.adv summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--soft);border:2px solid var(--yellow);border-radius:12px;padding:10px 12px;color:var(--fg);font-size:14.5px}
+details.adv summary::-webkit-details-marker{display:none}
+details.adv summary .chg{flex:none;font-weight:900;color:var(--cis);white-space:nowrap}
+details.adv[open] summary .chg::after{content:" ▴"}
+details.adv:not([open]) summary .chg::after{content:" ▾"}
+details.adv .grid{margin-top:10px}
+footer{font-size:12px;color:var(--muted);text-align:center}
+footer b{color:var(--cis)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+  <header>
+    <img src="data:image/png;base64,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" alt="永慶不動產">
+    <div><div class="store">永慶不動產雲林虎尾加盟店</div><h1>買房・賣房 稅費試算</h1></div>
+  </header>
+  <div class="steps" aria-label="步驟"><div id="s1" class="on">① 選類型</div><div id="s2">② 填數字</div><div id="s3">③ 看結果</div></div>
+
+  <!-- 第 1 步 -->
+  <section class="card" id="p1">
+    <div class="q">您要買，還是要賣？</div>
+    <div class="seg" id="side" role="group" aria-label="買或賣">
+      <button type="button" data-s="sell" aria-pressed="true">🏡 我要賣</button>
+      <button type="button" data-s="buy" aria-pressed="false">🔑 我要買</button>
+    </div>
+    <div class="q sellOnly">想算什麼？</div>
+    <div class="seg one sellOnly" id="mode" role="group" aria-label="試算方式">
+      <button type="button" data-m="goal" aria-pressed="true">💰 想淨賺多少，要賣到多少？</button>
+      <button type="button" data-m="price" aria-pressed="false">🧮 賣這個價，扣完稅費剩多少？</button>
+    </div>
+    <div class="q">什麼物件？</div>
+    <div class="seg one" id="types" role="group" aria-label="物件類型">
+      <button type="button" data-t="house" aria-pressed="true">🏠 房屋（含土地）</button>
+      <button type="button" data-t="land" aria-pressed="false">🧱 建地・一般土地</button>
+      <button type="button" data-t="farm" aria-pressed="false">🌾 農地（作農用）</button>
+    </div>
+    <div class="note" id="typeNote"></div>
+    <div class="nav"><button type="button" class="btn go" data-go="2">下一步 →</button></div>
+  </section>
+
+  <!-- 第 2 步 -->
+  <section class="card" id="p2" hidden>
+    <div class="q" id="p2q">填幾個數字（已填範例，換成您的）</div>
+    <div class="grid">
+      <div class="f goalOnly"><label for="goal">想淨賺</label><div class="unit"><input id="goal" type="number" inputmode="decimal" min="0" step="1" value="100"><span>萬</span></div></div>
+      <div class="f priceOnly"><label for="price" id="priceLbl">預計賣價</label><div class="unit"><input id="price" type="number" inputmode="decimal" min="0" step="1" value="1080"><span>萬</span></div></div>
+      <div class="f sellOnly"><label for="cost">當初買價</label><div class="unit"><input id="cost" type="number" inputmode="decimal" min="0" step="1" value="820"><span>萬</span></div></div>
+      <div class="f buyOnly" hidden><label for="loan">打算貸款</label><div class="unit"><input id="loan" type="number" inputmode="decimal" min="0" step="1" value="800"><span>萬</span></div></div>
+      <div class="f full sellOnly"><span class="lb">當初買進（過戶）是民國</span><div class="ym"><input id="bY" type="number" inputmode="numeric" min="40" max="200" value="108" aria-label="民國年"><span>年</span><select id="bM" aria-label="月"></select><span>月</span></div></div>
+      <div class="f houseOnly buyOnly" hidden><label for="hVal">房屋評定現值</label><div class="unit"><input id="hVal" type="number" inputmode="decimal" min="0" step="0.1" value="55"><span>萬</span></div></div>
+      <div class="f"><label for="lNow" id="lNowLbl">今年公告現值</label><div class="unit"><input id="lNow" type="number" inputmode="decimal" min="0" step="0.1" value="360"><span>萬</span></div></div>
+      <div class="f sellOnly"><label for="lPrev">前次移轉現值</label><div class="unit"><input id="lPrev" type="number" inputmode="decimal" min="0" step="0.1" value="300"><span>萬</span></div></div>
+    </div>
+    <div class="tiny" id="hint">公告現值在地價稅單、土地權狀上（單價 × 面積 × 持分）；前次移轉現值是您買進那年的公告現值。查不到也沒關係，可以直接問我們。</div>
+
+    <label class="chk sellOnly"><input type="checkbox" id="mort" checked><span>還有房貸或土地貸款，要辦<b>貸款塗銷</b></span></label>
+    <label class="chk sellOnly houseOnly"><input type="checkbox" id="selfLand"><span><b>土增稅自用 10%</b>：本人／配偶／直系親屬設籍，出售前 1 年沒出租營業，這輩子第一次用（或符合一生一屋）</span></label>
+    <label class="chk sellOnly houseOnly"><input type="checkbox" id="selfHouse"><span><b>房地合一自住優惠</b>：本人／配偶／未成年子女設籍並住滿 6 年，沒出租營業</span></label>
+
+    <details class="adv">
+      <summary><span id="advSum">⚙️ 服務費 4%・土地 1 筆・物價指數 100%</span><span class="chg">修改</span></summary>
+      <div class="grid">
+        <div class="f"><label for="fee">仲介服務費</label><div class="unit"><input id="fee" type="number" inputmode="decimal" min="0" max="6" step="0.1" value="4"><span>%</span></div></div>
+        <div class="f"><label for="nLand">土地筆數</label><div class="unit"><input id="nLand" type="number" inputmode="numeric" min="1" max="50" step="1" value="1"><span>筆</span></div></div>
+        <div class="f buyOnly houseOnly" hidden><label for="nBld">建物筆數</label><div class="unit"><input id="nBld" type="number" inputmode="numeric" min="1" max="50" step="1" value="1"><span>筆</span></div></div>
+        <div class="f sellOnly"><label for="cpi">物價指數</label><div class="unit"><input id="cpi" type="number" inputmode="decimal" min="100" max="1000" step="0.1" value="100"><span>%</span></div></div>
+        <div class="f full sellOnly"><label for="rcpt">房地合一可減除費用</label><select id="rcpt"><option value="1" selected>有留單據（用實際費用）</option><option value="0">沒有單據（賣價 3%，最多 30 萬）</option></select></div>
+      </div>
+      <p class="tiny" style="margin:8px 0 0">服務費依委託契約約定，法規上限買賣雙方合計 6%。物價指數不知道就維持 100%，土增稅會算得偏高一點（保守）。</p>
+    </details>
+    <div class="nav"><button type="button" class="btn back" data-go="1">← 上一步</button><button type="button" class="btn go" data-go="3">看結果 →</button></div>
+  </section>
+
+  <!-- 第 3 步 -->
+  <section class="card" id="p3" hidden aria-live="polite">
+    <div class="res-head" id="resHead">賣方稅費合計約</div>
+    <div class="big" id="total">—</div>
+    <div class="sub" id="net"></div>
+    <div class="warn" id="warn" hidden></div>
+    <div class="rows" id="rows"></div>
+    <details>
+      <summary>明細怎麼算、注意事項</summary>
+      <p class="tiny" id="how" style="margin:6px 0 0"></p>
+      <p class="tiny" id="foot" style="margin:6px 0 0"></p>
+    </details>
+    <div class="cta">
+      <p class="cq" id="ctaQ">稅怎麼算，最關鍵的是「能賣多少」。</p>
+      <p id="ctaP"></p>
+      <a class="btn line" id="lineBtn" href="https://line.me/R/oaMessage/@brq4747z/?%E6%9F%A5%E8%A1%8C%E6%83%85%EF%BC%88%E8%B3%A3%E5%B1%8B%E8%A9%A6%E7%AE%97%EF%BC%89" target="_blank" rel="noopener">傳 LINE 給我們「查行情」</a>
+      <div class="nav">
+        <button type="button" class="btn ghost" id="copyTel">☎️ 複製電話</button>
+        <a class="btn ghost" id="loanLink" href="https://sites.google.com/view/hongfu-yunlin-huwei-056329009" target="_blank" rel="noopener" hidden>📊 算月付</a>
+      </div>
+      <p class="tiny" style="text-align:center;color:var(--on-yellow)">服務專線 05-632-9009</p>
+    </div>
+    <div class="nav"><button type="button" class="btn back" data-go="2">← 改數字</button><button type="button" class="btn go" data-go="1">重新試算</button></div>
+    <details>
+      <summary>計算依據（查詢日：民國 115.11.24）</summary>
+      <ul>
+        <li><span class="badge b-off">官方</span>土地增值稅：一般 20%／30%／40% 累進，持有滿 20／30／40 年超過 20% 的部分減徵 20%／30%／40%；自用住宅 10%；農地作農用可申請不課徵。（<a href="https://www.etax.nat.gov.tw/etwmain/tax-info/understanding/tax-saving-manual/local/land-value-increment-tax/noaGA0q" target="_blank" rel="noopener">財政部稅務入口網</a>）</li>
+        <li><span class="badge b-off">官方</span>房地合一稅 2.0（105 年 1 月 1 日以後取得）：2 年內 45%、2～5 年 35%、5～10 年 20%、超過 10 年 15%；自住 400 萬內免稅、超過 10%。所得＝賣價－買價－費用－土地漲價總數額。登記次日起 30 天內申報，賠錢也要報。</li>
+        <li><span class="badge b-off">官方</span>契稅：房屋評定現值 6%（土地不課）；印花稅 1‰；登記規費 1‰＋書狀費每張 80 元；抵押權設定規費 1‰。</li>
+        <li><span class="badge b-ind">本店合作代書</span>雲林作業由買方支付：房地過戶（一地一建）14,000、土地過戶 9,000，每多一筆 +1,000；貸款設定 5,000，每多一筆 +1,250；實價登錄 1,500；簽約金 1,000。賣方付代書簽約金 1,000；有貸款時塗銷 2,000 自付。</li>
+        <li><span class="badge b-ind">本店標準</span>履約保證費：總價萬分之 6，買賣各付一半，總價未滿 100 萬以 100 萬計。</li>
+        <li><span class="badge b-ind">業界常見</span>抵押權設定金額約為貸款 1.2 倍，依銀行為準。</li>
+      </ul>
+    </details>
+  </section>
+
+  <footer><b>永慶不動產雲林虎尾加盟店</b>｜經紀業：鴻福不動產開發有限公司<br>雲林縣虎尾鎮林森路二段 53 號（台中銀行、小北百貨旁）｜05-632-9009<br>© 2026 鴻福不動產開發有限公司 製作・未經同意請勿轉載或複製</footer>
+</div>
+
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  var st={s:'sell',t:'house',m:'goal'};
+  var DEF={sell:{fee:4},buy:{fee:2}};
+  var NOTE={
+    house:'<span class="badge b-off">官方</span>房屋買賣：賣方繳<b>土地增值稅</b>，105 年以後買的還要繳<b>房地合一稅</b>；買方繳<b>契稅</b>、印花稅和登記規費。',
+    land:'<span class="badge b-off">官方</span>土地買賣不課契稅。賣方繳<b>土地增值稅</b>，105 年以後買的還要繳<b>房地合一稅</b>。',
+    farm:'<span class="badge b-off">官方</span>農地<b>作農業使用</b>並取得農用證明，可申請<b>不課徵土地增值稅</b>，房地合一稅也免稅。有違規使用（鐵皮、停車、堆置）就不適用，請先問我們。'
+  };
+  var bM=$('bM');for(var m=1;m<=12;m++){var o=document.createElement('option');o.value=m;o.textContent=m;if(m===3)o.selected=true;bM.appendChild(o)}
+  var now=new Date(), nowY=now.getFullYear()-1911, nowM=now.getMonth()+1;
+  function n(id){var v=parseFloat($(id).value);return isFinite(v)?v:0}
+  function yuan(x){return Math.round(x).toLocaleString('zh-TW')+' 元'}
+  function wan(x){return (Math.round(x/1000)/10).toLocaleString('zh-TW',{maximumFractionDigits:1})+' 萬'}
+  function row(label,val,sub){return '<div class="row"><span>'+label+(sub?'<em>'+sub+'</em>':'')+'</span><b>'+val+'</b></div>'}
+  function pct(r){return (r*100).toFixed(1).replace(/\.0$/,'')+'%'}
+
+  /* 土地增值稅：A＝漲價總數額，B＝調整後前次現值 */
+  function landTax(A,B,months,self){
+    if(A<=0)return {tax:0,desc:'沒有漲價，不用繳'};
+    if(self)return {tax:A*0.10,desc:'自用住宅 10%'};
+    var k=A/B, yrs=months/12, cut=yrs>=40?0.4:yrs>=30?0.3:yrs>=20?0.2:0, tax, lv;
+    if(k<1){tax=A*0.2;lv='稅率 20%'}
+    else if(k<2){tax=A*(0.3-0.1*cut)-B*(0.1-0.1*cut);lv='30% 級距'}
+    else{tax=A*(0.4-0.2*cut)-B*(0.3-0.3*cut);lv='40% 級距'}
+    return {tax:Math.max(0,tax),desc:'一般稅率（漲了 '+Math.round(k*100)+'%，'+lv+(cut?'，持有滿 '+(cut*100)+' 年減徵':'')+'）'};
+  }
+
+  function fail(msg){$('total').textContent=msg;$('rows').innerHTML='';$('net').textContent='';$('warn').hidden=true}
+
+  /* 賣方：賣價 P 時的稅費與淨賺。淨賺＝賣價－當初買價－稅費 */
+  function sellAt(P){
+    var feeRate=n('fee')/100, trust=Math.max(P,1e6)*0.0003, warn='';
+    var scr=1000+($('mort').checked?2000:0);
+    var lNow=n('lNow')*1e4, cpi=Math.max(100,n('cpi'))/100, B=n('lPrev')*1e4*cpi, A=Math.max(0,lNow-B);
+    var y=parseInt($('bY').value,10)||0, mo=parseInt(bM.value,10)||1, months=(nowY-y)*12+(nowM-mo);
+    var isHouse=st.t==='house', fee=P*feeRate, lt, hl=0, hlDesc='', cost=n('cost')*1e4;
+    lt=st.t==='farm'?{tax:0,desc:'作農用，可申請不課徵'}:landTax(A,B,months,isHouse&&$('selfLand').checked);
+    var hold=Math.floor(months/12)+' 年 '+(months%12)+' 個月';
+    if(st.t==='farm'){hlDesc='作農用的農地免稅'}
+    else if(y<105){hlDesc='104 年以前買的不適用（舊制）'+(isHouse?'，房屋部分隔年 5 月併入綜所稅，通常不多':'，土地交易所得免稅')}
+    else{
+      var exp=$('rcpt').value==='1'?(fee+scr+trust):Math.min(P*0.03,300000);
+      var inc=P-cost-exp-A, selfH=isHouse&&$('selfHouse').checked;
+      if(selfH&&months<72){selfH=false;warn+='<span><strong>還沒住滿 6 年</strong>（持有 '+hold+'），自住優惠先不能用，已改一般稅率。</span>'}
+      if(inc<=0){hlDesc='沒有獲利不用繳，但<b>30 天內還是要申報</b>'}
+      else if(selfH){hl=Math.max(0,inc-4e6)*0.10;hlDesc='自住：獲利 '+wan(inc)+'，400 萬內免稅、超過 10%'}
+      else{var r=months<=24?0.45:months<=60?0.35:months<=120?0.20:0.15;hl=inc*r;hlDesc='持有 '+hold+'，獲利約 '+wan(inc)+' × '+Math.round(r*100)+'%'}
+    }
+    var total=lt.tax+hl+fee+scr+trust;
+    return {P:P,cost:cost,lt:lt,hl:hl,hlDesc:hlDesc,fee:fee,feeRate:feeRate,scr:scr,trust:trust,total:total,net:P-cost-total,warn:warn,months:months};
+  }
+  /* 倒算：淨賺至少 goal，最低要賣多少（取到整萬） */
+  function priceFor(goal){
+    var cost=n('cost')*1e4, lo=Math.max(0,cost), hi=Math.max(cost+goal,1e5), i=0;
+    while(sellAt(hi).net<goal&&i<60){hi*=2;i++}
+    if(sellAt(hi).net<goal)return null;
+    for(i=0;i<80&&hi-lo>1;i++){var mid=(lo+hi)/2;if(sellAt(mid).net>=goal)hi=mid;else lo=mid}
+    var P=Math.ceil(hi/1e4)*1e4;
+    while(sellAt(P).net<goal)P+=1e4;
+    return P;
+  }
+
+  function advSum(){var t='⚙️ 服務費 '+pct(n('fee')/100)+'・土地 '+Math.max(1,Math.round(n('nLand')))+' 筆'+(st.s==='sell'?'・物價指數 '+Math.max(100,n('cpi'))+'%':(st.t==='house'?'・建物 '+Math.max(1,Math.round(n('nBld')))+' 筆':''));$('advSum').textContent=t}
+  function calc(){
+    advSum();
+    var rows='', total=0, warn='', scrDesc, trustDesc, feeRate=n('fee')/100;
+    var nL=Math.max(1,Math.round(n('nLand'))), nB=Math.max(1,Math.round(n('nBld'))), scr;
+    if(feeRate>0.06)warn+='<span><strong>服務費超過 6%</strong>：法規上限是買賣雙方合計 6%。</span>';
+    var how=function(){return '代書費：'+scrDesc+'。履約保證費：'+trustDesc+'。服務費依委託契約約定，法規上限買賣合計 6%。'+(st.s==='buy'?'契稅＝房屋評定現值 × 6%；印花稅、登記規費＝（房屋現值＋土地公告現值）× 1‰，另加書狀費；貸款設定規費＝貸款約 1.2 倍 × 1‰。':'淨賺＝賣價－當初買價－這次的稅費；當初買房的稅費、裝潢、房貸利息沒有扣。')};
+
+    if(st.s==='sell'){
+      var y=parseInt($('bY').value,10)||0, mo=parseInt(bM.value,10)||1;
+      if((nowY-y)*12+(nowM-mo)<0)return fail('買進日期有誤');
+      var P, s;
+      if(st.m==='goal'){
+        var goal=n('goal')*1e4;
+        if(goal<0)return fail('想淨賺請填 0 以上');
+        P=priceFor(goal);
+        if(P===null)return fail('算不出來，請檢查數字');
+      }else{
+        P=n('price')*1e4;
+        if(!(P>0))return fail('請回上一步輸入價格');
+      }
+      s=sellAt(P); warn+=s.warn; total=s.total;
+      scrDesc='簽約金 1,000'+($('mort').checked?'＋貸款塗銷 2,000':'')+'（過戶代書費由買方付）';
+      trustDesc='總價萬分之 6，雙方各付一半'+(P<1e6?'（未滿 100 萬以 100 萬計）':'');
+      if(st.m==='goal'){
+        rows+=row('成交價',wan(P));
+        rows+=row('－ 當初買價',wan(s.cost));
+        rows+=row('－ 土地增值稅',yuan(s.lt.tax),s.lt.desc);
+        rows+=row('－ 房地合一稅',yuan(s.hl),s.hlDesc);
+        rows+=row('－ 仲介服務費 '+pct(s.feeRate),yuan(s.fee));
+        rows+=row('－ 代書費＋履保費',yuan(s.scr+s.trust));
+        rows+='<div class="row total"><span><b>淨賺</b><em>＝成交價－當初買價－這次稅費（當初買房費用、裝潢、利息沒扣）</em></span><b>'+wan(s.net)+'</b></div>';
+        $('resHead').textContent='想淨賺 '+wan(n('goal')*1e4)+'，成交價至少要';
+        $('total').innerHTML=(P/1e4).toLocaleString('zh-TW')+'<small>萬</small>';
+        $('net').textContent='稅費約 '+wan(total)+'，實拿約 '+wan(P-total)+'。這是成交價，開價要再留議價空間。';
+      }else{
+        rows+=row('土地增值稅',yuan(s.lt.tax),s.lt.desc);
+        rows+=row('房地合一稅',yuan(s.hl),s.hlDesc);
+        rows+=row('仲介服務費 '+pct(s.feeRate),yuan(s.fee));
+        rows+=row('代書費',yuan(s.scr));
+        rows+=row('履約保證費',yuan(s.trust));
+        rows+='<div class="row total"><span><b>稅費合計</b></span><b>'+yuan(total)+'</b></div>';
+        rows+='<div class="row total"><span><b>扣完淨賺</b><em>＝賣價－當初買價－這次稅費（當初買房費用、裝潢、利息沒扣）</em></span><b>'+wan(s.net)+'</b></div>';
+        $('resHead').textContent='賣 '+wan(P)+'，扣完稅費實拿約';
+        $('total').innerHTML=((Math.round((P-total)/1000)/10).toLocaleString('zh-TW'))+'<small>萬</small>';
+        $('net').textContent='比當初買價'+(s.net>=0?'淨賺 ':'少 ')+wan(Math.abs(s.net))+'（有房貸要先還清）';
+      }
+      $('foot').textContent='＊僅供參考，以稅捐處、國稅局稅單為準。地價稅、房屋稅依交屋日跟買方分算，沒算進去。賣後 2 年內再買自住房可申請重購退稅（代書費約 6,000，視情況）。';
+      $('how').textContent=how();
+      $('rows').innerHTML=rows;
+      $('warn').hidden=!warn;$('warn').innerHTML=warn;
+      return;
+    }else{
+      var P=n('price')*1e4;
+      if(!(P>0))return fail('請回上一步輸入價格');
+      var trust=Math.max(P,1e6)*0.0003;
+      trustDesc='總價萬分之 6，雙方各付一半'+(P<1e6?'（未滿 100 萬以 100 萬計）':'');
+      var lNowB=n('lNow')*1e4, hv=st.t==='house'?n('hVal')*1e4:0, loan=n('loan')*1e4;
+      if(loan>P)warn+='<span><strong>貸款比買價高</strong>，請再確認。</span>';
+      var tr=st.t==='house'?14000+(nL-1)*1000+(nB-1)*1000:9000+(nL-1)*1000;
+      var ln=loan>0?5000+((nL-1)+(st.t==='house'?nB-1:0))*1250:0;
+      scr=tr+ln+1500+1000;
+      scrDesc=(st.t==='house'?'房地過戶 ':'土地過戶 ')+tr.toLocaleString('zh-TW')+(ln?'＋貸款設定 '+ln.toLocaleString('zh-TW'):'')+'＋實價登錄 1,500＋簽約金 1,000';
+      var deed=hv*0.06, stamp=(hv+lNowB)*0.001, reg=(hv+lNowB)*0.001+(st.t==='house'?160:80), mort=loan*1.2*0.001, feeB=P*feeRate;
+      if(st.t==='house')rows+=row('契稅',yuan(deed));
+      rows+=row('印花稅',yuan(stamp));
+      rows+=row('過戶登記規費',yuan(reg));
+      if(loan>0)rows+=row('貸款設定規費',yuan(mort));
+      rows+=row('代書費',yuan(scr));
+      rows+=row('履約保證費',yuan(trust));
+      rows+=row('仲介服務費 '+pct(feeRate),yuan(feeB));
+      total=deed+stamp+reg+mort+scr+trust+feeB;
+      $('resHead').textContent='買方稅費合計約';
+      $('net').textContent='加自備款 '+wan(Math.max(0,P-loan))+'，手上要準備約 '+wan(Math.max(0,P-loan)+total);
+      $('foot').textContent='＊僅供參考，以稅單與代書明細為準。銀行開辦費、鑑價費、火險地震險、地價稅房屋稅分算沒算進去。農地另需確認承受資格。';
+    }
+    $('how').textContent=how();
+    rows+='<div class="row total"><span><b>合計</b></span><b>'+yuan(total)+'</b></div>';
+    $('total').innerHTML=Math.round(total).toLocaleString('zh-TW')+'<small>元</small>';
+    $('rows').innerHTML=rows;
+    $('warn').hidden=!warn;$('warn').innerHTML=warn;
+  }
+
+  function setup(resetFees){
+    var sell=st.s==='sell';
+    document.querySelectorAll('.sellOnly').forEach(function(el){el.hidden=!sell});
+    document.querySelectorAll('.buyOnly').forEach(function(el){el.hidden=sell});
+    document.querySelectorAll('.houseOnly').forEach(function(el){
+      el.hidden=st.t!=='house'||(el.classList.contains('sellOnly')&&!sell)||(el.classList.contains('buyOnly')&&sell);
+    });
+    var goalMode=sell&&st.m==='goal';
+    document.querySelectorAll('.goalOnly').forEach(function(el){el.hidden=!goalMode});
+    document.querySelectorAll('.priceOnly').forEach(function(el){el.hidden=goalMode});
+    $('priceLbl').textContent=sell?'預計賣價':'買價';
+    $('lNowLbl').textContent=sell?'今年公告現值':'土地公告現值';
+    $('hint').textContent=sell?'公告現值在地價稅單、土地權狀上（單價 × 面積 × 持分）；前次移轉現值是您買進那年的公告現值。查不到也沒關係，可以直接問我們。':'評定現值看房屋稅單的「課稅現值」，公告現值看地價稅單。不知道可以先問屋主或問我們。';
+    if(resetFees)$('fee').value=DEF[st.s].fee;
+    $('typeNote').innerHTML=NOTE[st.t];
+    $('ctaQ').textContent=goalMode?'這個價格，市場願意出嗎？':sell?'稅怎麼算，最關鍵的是「能賣多少」。':'看中的房子，價格合不合理？';
+    $('ctaP').textContent=goalMode?'上面是您心裡的目標價，實際能不能賣到，要看附近最近的成交行情。點下面綠色按鈕傳「查行情」給我們，我們用實價登錄幫您整理免費市價參考，不用有壓力哦～😊💖':sell?'賣價差 50 萬，房地合一稅就可能差好幾萬。點下面綠色按鈕傳「查行情」給我們，我們用附近實價登錄幫您整理免費市價參考，不用有壓力哦～😊💖':'出價前先看附近實價登錄最準。點下面綠色按鈕傳「查行情」給我們，告訴我們地址或社區，幫您整理附近成交行情，不用有壓力哦～😊💖';
+  $('lineBtn').href=sell?'https://line.me/R/oaMessage/@brq4747z/?%E6%9F%A5%E8%A1%8C%E6%83%85%EF%BC%88%E8%B3%A3%E5%B1%8B%E8%A9%A6%E7%AE%97%EF%BC%89':'https://line.me/R/oaMessage/@brq4747z/?%E6%9F%A5%E8%A1%8C%E6%83%85%EF%BC%88%E8%B2%B7%E5%B1%8B%E8%A9%A6%E7%AE%97%EF%BC%89';
+    $('loanLink').hidden=sell;
+    calc();
+  }
+  function go(k){
+    if(k===3)calc();
+    [1,2,3].forEach(function(i){$('p'+i).hidden=i!==k;$('s'+i).className=i===k?'on':(i<k?'done':'')});
+    try{window.scrollTo(0,0)}catch(e){}
+  }
+  function press(g,a,v){document.querySelectorAll('#'+g+' button').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute(a)===v?'true':'false')})}
+  $('side').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;st.s=b.dataset.s;press('side','data-s',st.s);setup(true)});
+  $('types').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;st.t=b.dataset.t;press('types','data-t',st.t);setup(false)});
+  $('mode').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;st.m=b.dataset.m;press('mode','data-m',st.m);setup(false)});
+  ['goal','price','cost','bY','bM','loan','lNow','lPrev','hVal','fee','nLand','nBld','mort','cpi','rcpt','selfLand','selfHouse'].forEach(function(id){$(id).addEventListener('input',calc);$(id).addEventListener('change',calc)});
+  document.querySelectorAll('[data-go]').forEach(function(b){b.addEventListener('click',function(){go(+b.dataset.go)})});
+  $('copyTel').addEventListener('click',function(){
+    var btn=this,t='05-632-9009';
+    function done(){btn.textContent='☎️ 已複製';setTimeout(function(){btn.textContent='☎️ 複製電話'},2000)}
+    try{navigator.clipboard.writeText(t).then(done,function(){btn.textContent='05-632-9009'})}catch(e){btn.textContent='05-632-9009'}
+  });
+  window.__calc={landTax:landTax,go:go,sellAt:sellAt,priceFor:priceFor};
+  setup(false);
+})();
+</script>
