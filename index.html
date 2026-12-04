@@ -124,10 +124,11 @@ footer b{color:var(--cis)}
     <div class="tiny">＊本息平均攤還，僅供參考，另需準備契稅、代書費、規費等。</div>
     <div class="cta">
       <p><b>想算得更準？</b>鑑價、個人條件、稅費都會影響，我們一對一幫您算，不用有壓力哦～😊</p>
-      <a class="btn line" href="https://line.me/R/ti/p/@brq4747z" target="_blank" rel="noopener">加 LINE，輸入「<span id="kw">貸款</span>」</a>
+      <a class="btn line" id="lineBtn" href="https://line.me/R/oaMessage/%40brq4747z/?%E8%B2%B8%E6%AC%BE" target="_blank" rel="noopener">用 LINE 問「<span id="kw">貸款</span>」</a>
+      <div class="tiny" style="text-align:center">按下去會幫您打好字，按「傳送」就好</div>
       <div class="tel">☎️ 服務專線 05-632-9009</div>
     </div>
-    <div class="nav"><button type="button" class="btn back" data-go="2">← 改條件</button><button type="button" class="btn go" data-go="1">重新試算</button></div>
+    <div class="nav"><button type="button" class="btn back" data-go="2">← 修改</button><button type="button" class="btn go" data-go="1">重新試算</button></div>
     <details>
       <summary>成數依據（查詢日：民國 115.11.24）</summary>
       <ul>
@@ -168,7 +169,7 @@ footer b{color:var(--cis)}
     $('grace').disabled=c.g===0;
     $('rate').value=c.rate;
     $('typeNote').innerHTML=c.note;
-    $('kw').textContent=c.kw;
+    $('kw').textContent=c.kw;$('lineBtn').href='https://line.me/R/oaMessage/%40brq4747z/?'+encodeURIComponent(c.kw);
     $('houseBox').hidden=st.t!=='house';
     $('indBox').hidden=st.t!=='ind';
   }
