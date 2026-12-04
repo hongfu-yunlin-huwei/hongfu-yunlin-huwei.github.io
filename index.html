@@ -62,6 +62,8 @@ details ul{margin:6px 0 0;padding-left:18px}
 details a{color:var(--muted)}
 footer{font-size:12px;color:var(--muted);text-align:center}
 footer b{color:var(--cis)}
+footer .cr{display:inline-block;margin-top:4px;font-size:13.5px;font-weight:700;color:var(--fg)}
+.cta .ttl{font-size:16px;font-weight:900}
 .sum{background:var(--soft);border-radius:12px;padding:8px 10px;font-size:14.5px;font-weight:700;line-height:1.6}
 [hidden]{display:none!important}
 </style>
@@ -125,8 +127,9 @@ footer b{color:var(--cis)}
     </div>
     <div class="tiny">＊本息平均攤還，僅供參考，另需準備契稅、代書費、規費等。</div>
     <div class="cta">
-      <p><b>想算得更準？</b>鑑價、個人條件、稅費都會影響，我們一對一幫您算，不用有壓力哦～😊</p>
-      <a class="btn line" id="lineBtn" href="https://line.me/R/oaMessage/%40brq4747z/?%E8%B2%B8%E6%AC%BE" target="_blank" rel="noopener">用 LINE 問「<span id="kw">貸款</span>」</a>
+      <p class="ttl">📋 想要一份完整的「精算報告」嗎？</p>
+      <p>自備款、各項費用、每月繳款，<br>鑑價和個人條件也會影響，<br>專人幫您整理成一份～不用有壓力哦😊</p>
+      <a class="btn line" id="lineBtn" href="https://line.me/R/oaMessage/%40brq4747z/?%E7%B2%BE%E7%AE%97%E5%A0%B1%E5%91%8A%EF%BC%88%E8%B2%B8%E6%AC%BE%EF%BC%89" target="_blank" rel="noopener">用 LINE 索取精算報告</a>
       <div class="tiny" style="text-align:center">按下去會幫您打好字，按「傳送」就好</div>
       <div class="tel">☎️ 服務專線 05-632-9009</div>
     </div>
@@ -142,7 +145,7 @@ footer b{color:var(--cis)}
     </details>
   </section>
 
-  <footer><b>永慶不動產雲林虎尾加盟店</b>｜經紀業：鴻福不動產開發有限公司<br>雲林縣虎尾鎮林森路二段 53 號｜05-632-9009<br>© 2026 鴻福不動產開發有限公司 製作・未經同意請勿轉載或複製</footer>
+  <footer><b>永慶不動產雲林虎尾加盟店</b>｜經紀業：鴻福不動產開發有限公司<br>雲林縣虎尾鎮林森路二段 53 號｜05-632-9009<br><span class="cr">© 2026 鴻福不動產開發有限公司 製作・未經同意請勿轉載或複製</span></footer>
 </div>
 <script>
 (function(){
@@ -171,7 +174,7 @@ footer b{color:var(--cis)}
     $('grace').disabled=c.g===0;
     $('rate').value=c.rate;
     $('typeNote').innerHTML=c.note;
-    $('kw').textContent=c.kw;$('lineBtn').href='https://line.me/R/oaMessage/%40brq4747z/?'+encodeURIComponent(c.kw);
+    $('lineBtn').href='https://line.me/R/oaMessage/%40brq4747z/?'+encodeURIComponent('精算報告（'+c.kw+'）');
     $('houseBox').hidden=st.t!=='house';
     $('indBox').hidden=st.t!=='ind';
   }
